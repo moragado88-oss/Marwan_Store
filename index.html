@@ -13,151 +13,51 @@
 --red:#d84b57;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial;
-background:var(--bg);
-color:#17233d;
-}
-header{
-background:linear-gradient(120deg,#101b35,#20385e);
-color:white;
-padding:25px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
-}
+body{margin:0;font-family:Tahoma,Arial;background:var(--bg);color:#17233d}
+header{background:linear-gradient(120deg,#101b35,#20385e);color:white;padding:25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
 .logo{color:var(--gold);font-size:25px;font-weight:bold}
 header h1{margin:0;font-size:21px}
 header p{color:#c7d2e5;font-size:12px}
-.layout{
-display:grid;
-grid-template-columns:220px 1fr;
-gap:20px;
-max-width:1400px;
-margin:25px auto;
-padding:0 15px;
-}
-aside{
-background:var(--navy);
-padding:15px;
-border-radius:16px;
-height:max-content;
-}
-.navbtn{
-display:block;
-width:100%;
-padding:14px;
-border:0;
-border-radius:9px;
-background:none;
-color:white;
-text-align:right;
-font-size:14px;
-cursor:pointer;
-}
-.navbtn.active,.navbtn:hover{
-background:#ffffff20;
-color:var(--gold);
-}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px;max-width:1400px;margin:25px auto;padding:0 15px}
+aside{background:var(--navy);padding:15px;border-radius:16px;height:max-content}
+.navbtn{display:block;width:100%;padding:14px;border:0;border-radius:9px;background:none;color:white;text-align:right;font-size:14px;cursor:pointer}
+.navbtn.active,.navbtn:hover{background:#ffffff20;color:var(--gold)}
 .page{display:none}
 .page.active{display:block}
-.stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:12px;
-margin:20px 0;
-}
-.stat,.panel{
-background:white;
-padding:18px;
-border-radius:14px;
-margin-bottom:15px;
-box-shadow:0 4px 15px #00000008;
-}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat,.panel{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 4px 15px #00000008}
 .stat strong{display:block;font-size:27px;margin-top:10px}
-button{
-cursor:pointer;
-font-family:inherit;
-}
-.btn{
-border:0;
-border-radius:9px;
-padding:11px 15px;
-background:var(--navy);
-color:white;
-margin:3px;
-}
+button{cursor:pointer;font-family:inherit}
+.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;margin:3px}
 .gold{background:var(--gold);color:#241b0d}
 .green{background:#e8f7f0;color:var(--green)}
 .red{background:#fff0f1;color:var(--red)}
-input,select{
-width:100%;
-padding:11px;
-border:1px solid #ddd;
-border-radius:9px;
-font-family:inherit;
-margin-top:5px;
-}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;font-family:inherit;margin-top:5px}
 label{font-size:12px;color:#71809b}
-.formgrid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .field{margin-bottom:12px}
 .tablewrap{overflow:auto}
-table{
-width:100%;
-border-collapse:collapse;
-min-width:650px;
-}
-th,td{
-padding:12px;
-text-align:right;
-border-bottom:1px solid #eee;
-font-size:13px;
-}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;text-align:right;border-bottom:1px solid #eee;font-size:13px}
 th{color:#71809b}
-.tag{
-padding:5px 9px;
-border-radius:20px;
-background:#eee;
-font-size:11px;
-}
 .yes{background:#e8f7f0;color:var(--green)}
 .no{background:#fff0f1;color:var(--red)}
-.coursegrid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-.course{
-background:white;
-border-radius:14px;
-padding:20px;
-}
+.coursegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.course{background:white;border-radius:14px;padding:20px}
 .course h3{color:#172747}
 .course p{font-size:13px;line-height:1.8;color:#71809b}
-.modalback{
-display:none;
-position:fixed;
-inset:0;
-background:#0009;
-z-index:10;
-padding:15px;
-overflow:auto;
-}
+.modalback{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:15px;overflow:auto}
 .modalback.show{display:grid;place-items:center}
-.modal{
-background:white;
-padding:22px;
-border-radius:15px;
-width:min(700px,100%);
-}
+.modal{background:white;padding:22px;border-radius:15px;width:min(700px,100%)}
 footer{text-align:center;padding:20px;color:#71809b}
+/* المجموعات */
+.group-card{background:white;border-radius:14px;padding:22px;margin-bottom:12px;cursor:pointer;border:2px solid transparent}
+.group-card:hover{border-color:var(--gold)}
+.group-card h3{margin:0 0 8px}
+.group-card p{margin:0;color:#71809b;font-size:13px}
+.chip{display:inline-block;padding:8px 14px;border-radius:20px;background:#eee;margin:4px;cursor:pointer;border:0;font-size:14px}
+.chip.active{background:var(--navy);color:#fff}
+.chip-gold{background:var(--gold);color:#241b0d}
 @media(max-width:800px){
 .layout{grid-template-columns:1fr}
 aside{display:grid;grid-template-columns:repeat(2,1fr)}
@@ -179,9 +79,9 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 </header>
 
 <div class="layout">
-
 <aside>
 <button class="navbtn active" onclick="showPage('dashboard',this)">🏠 الرئيسية</button>
+<button class="navbtn" onclick="showPage('groups',this)">📂 المجموعات</button>
 <button class="navbtn" onclick="showPage('students',this)">👨‍🎓 الطلاب</button>
 <button class="navbtn" onclick="showPage('attendance',this)">📋 الحضور والغياب</button>
 <button class="navbtn" onclick="showPage('grades',this)">📝 درجات الشيت</button>
@@ -193,7 +93,6 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 </aside>
 
 <main>
-
 <section class="page active" id="dashboard">
 <h2>أهلاً بيك يا مستر حسن 👋</h2>
 <p>لوحة التحكم الرئيسية للأكاديمية</p>
@@ -207,25 +106,39 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 <h3>مجموعات الأوفلاين</h3>
 <p>📍 قرية العاشر: خامسة ابتدائي، أولى إعدادي، ثانية إعدادي.</p>
 <p>📍 قرية الرضوان: من أولى ابتدائي حتى ثالثة إعدادي.</p>
-<p>.قريه الكاب :خامسه ابتدائي</p>
+<p>📍 قريه الكاب : خامسه ابتدائي</p>
 </div>
 <div class="panel">
 <h3>إدارة الأكاديمية</h3>
 <button class="btn gold" onclick="openStudent()">+ إضافة طالب جديد</button>
 <button class="btn" onclick="showPage('attendance')">تسجيل الحضور</button>
+<button class="btn" onclick="showPage('groups')">فتح المجموعات</button>
 </div>
+</section>
+
+<!-- ===== صفحة المجموعات الجديدة ===== -->
+<section class="page" id="groups">
+<h2>📂 المجموعات</h2>
+<div id="groupsHome"></div>
+<div id="groupsGrades" style="display:none"></div>
+<div id="groupsStudents" style="display:none"></div>
 </section>
 
 <section class="page" id="students">
 <h2>إدارة الطلاب</h2>
 <button class="btn gold" onclick="openStudent()">+ إضافة طالب</button>
 <div class="panel">
+<div style="margin-bottom:10px">
+<button class="chip chip-gold" onclick="setFilter('الكل','الكل')">الكل</button>
+<button class="chip" onclick="setFilter('ابتدائي','الكل')">ابتدائي</button>
+<button class="chip" onclick="setFilter('اعدادي','الكل')">اعدادي</button>
+<button class="chip" onclick="setFilter('ثانوي','الكل')">ثانوي</button>
+</div>
+<div id="filterGrades"></div>
 <input id="search" placeholder="ابحث عن طالب..." oninput="renderStudents()">
 <div class="tablewrap">
 <table>
-<thead>
-<tr><th>الاسم</th><th>المرحلة</th><th>المجموعة</th><th>واتساب الأب</th><th>الإجراءات</th></tr>
-</thead>
+<thead><tr><th>الاسم</th><th>المرحلة</th><th>المجموعة</th><th>واتساب الأب</th><th>الإجراءات</th></tr></thead>
 <tbody id="studentsBody"></tbody>
 </table>
 </div>
@@ -235,16 +148,8 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 <section class="page" id="attendance">
 <h2>الحضور والغياب</h2>
 <div class="panel">
-<div class="field">
-<label>التاريخ</label>
-<input type="date" id="attDate">
-</div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th><th>التسجيل</th></tr></thead>
-<tbody id="attendanceBody"></tbody>
-</table>
-</div>
+<div class="field"><label>التاريخ</label><input type="date" id="attDate"></div>
+<div class="tablewrap"><table><thead><tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th><th>التسجيل</th></tr></thead><tbody id="attendanceBody"></tbody></table></div>
 </div>
 </section>
 
@@ -252,157 +157,72 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 <h2>درجات الشيت</h2>
 <div class="panel">
 <div class="formgrid">
-<div class="field">
-<label>الطالب</label>
-<select id="gradeStudent"></select>
-</div>
-<div class="field">
-<label>الدرجة</label>
-<input id="gradeScore" type="number" min="0">
-</div>
-<div class="field">
-<label>الدرجة النهائية</label>
-<input id="gradeMax" type="number" value="20" min="1">
-</div>
+<div class="field"><label>الطالب</label><select id="gradeStudent"></select></div>
+<div class="field"><label>الدرجة</label><input id="gradeScore" type="number" min="0"></div>
+<div class="field"><label>الدرجة النهائية</label><input id="gradeMax" type="number" value="20" min="1"></div>
 </div>
 <button class="btn gold" onclick="saveGrade()">حفظ الدرجة</button>
 </div>
-<div class="panel tablewrap">
-<table>
-<thead><tr><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead>
-<tbody id="gradesBody"></tbody>
-</table>
-</div>
+<div class="panel tablewrap"><table><thead><tr><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody id="gradesBody"></tbody></table></div>
 </section>
 
 <section class="page" id="exams">
 <h2>درجات الامتحانات</h2>
 <div class="panel">
 <div class="formgrid">
-<div class="field">
-<label>الطالب</label>
-<select id="examStudent"></select>
-</div>
-<div class="field">
-<label>اسم الامتحان</label>
-<input id="examName" placeholder="مثال: امتحان شهر نوفمبر">
-</div>
-<div class="field">
-<label>الدرجة</label>
-<input id="examScore" type="number" min="0">
-</div>
-<div class="field">
-<label>الدرجة النهائية</label>
-<input id="examMax" type="number" value="100" min="1">
-</div>
+<div class="field"><label>الطالب</label><select id="examStudent"></select></div>
+<div class="field"><label>اسم الامتحان</label><input id="examName" placeholder="مثال: امتحان شهر نوفمبر"></div>
+<div class="field"><label>الدرجة</label><input id="examScore" type="number" min="0"></div>
+<div class="field"><label>الدرجة النهائية</label><input id="examMax" type="number" value="100" min="1"></div>
 </div>
 <button class="btn gold" onclick="saveExam()">حفظ درجة الامتحان</button>
 </div>
-<div class="panel tablewrap">
-<table>
-<thead><tr><th>الطالب</th><th>اسم الامتحان</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead>
-<tbody id="examsBody"></tbody>
-</table>
-</div>
+<div class="panel tablewrap"><table><thead><tr><th>الطالب</th><th>اسم الامتحان</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody id="examsBody"></tbody></table></div>
 </section>
 
 <section class="page" id="payments">
 <h2>المدفوعات الشهرية</h2>
 <div class="panel">
-<label>الشهر</label>
-<input type="month" id="payMonth">
-<div class="tablewrap">
-<table>
-<thead><tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th><th>تغيير</th></tr></thead>
-<tbody id="paymentsBody"></tbody>
-</table>
-</div>
+<label>الشهر</label><input type="month" id="payMonth">
+<div class="tablewrap"><table><thead><tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th><th>تغيير</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
 </div>
 </section>
 
 <section class="page" id="courses">
 <h2>الكورسات الأونلاين</h2>
 <div class="coursegrid">
-<div class="course">
-<h3>📘 ابتدائي</h3>
-<p>تأسيس وشرح ومراجعة اللغة الإنجليزية لجميع صفوف المرحلة الابتدائية.</p>
-<button class="btn gold" onclick="contact('كورسات ابتدائي')">استفسر الآن</button>
-</div>
-<div class="course">
-<h3>📗 إعدادي</h3>
-<p>شرح المناهج والقواعد وحل التدريبات والامتحانات.</p>
-<button class="btn gold" onclick="contact('كورسات إعدادي')">استفسر الآن</button>
-</div>
-<div class="course">
-<h3>📕 ثانوي</h3>
-<p>شرح ومراجعة وتدريب على أسئلة اللغة الإنجليزية.</p>
-<button class="btn gold" onclick="contact('كورسات ثانوي')">استفسر الآن</button>
-</div>
+<div class="course"><h3>📘 ابتدائي</h3><p>تأسيس وشرح ومراجعة اللغة الإنجليزية لجميع صفوف المرحلة الابتدائية.</p><button class="btn gold" onclick="contact('كورسات ابتدائي')">استفسر الآن</button></div>
+<div class="course"><h3>📗 إعدادي</h3><p>شرح المناهج والقواعد وحل التدريبات والامتحانات.</p><button class="btn gold" onclick="contact('كورسات إعدادي')">استفسر الآن</button></div>
+<div class="course"><h3>📕 ثانوي</h3><p>شرح ومراجعة وتدريب على أسئلة اللغة الإنجليزية.</p><button class="btn gold" onclick="contact('كورسات ثانوي')">استفسر الآن</button></div>
 </div>
 </section>
 
 <section class="page" id="lessons">
 <h2>الدروس الأونلاين</h2>
-<div class="panel">
-<h3>احجز درسك مع مستر حسن جاد</h3>
-<p>دروس أونلاين لجميع المراحل الابتدائية والإعدادية والثانوية.</p>
-<button class="btn gold" onclick="contact('حجز درس أونلاين')">احجز عبر واتساب</button>
-</div>
+<div class="panel"><h3>احجز درسك مع مستر حسن جاد</h3><p>دروس أونلاين لجميع المراحل الابتدائية والإعدادية والثانوية.</p><button class="btn gold" onclick="contact('حجز درس أونلاين')">احجز عبر واتساب</button></div>
 </section>
 
 <section class="page" id="settings">
 <h2>إعدادات المنصة</h2>
-<div class="panel">
-<label>رقم واتساب المستر مع كود مصر</label>
-<input id="teacherPhone" value="201067820554">
-<button class="btn gold" onclick="saveSettings()">حفظ الرقم</button>
-</div>
-<div class="panel">
-<button class="btn" onclick="exportData()">تحميل نسخة احتياطية</button>
-<button class="btn red" onclick="clearData()">مسح جميع البيانات</button>
-</div>
+<div class="panel"><label>رقم واتساب المستر مع كود مصر</label><input id="teacherPhone" value="201067820554"><button class="btn gold" onclick="saveSettings()">حفظ الرقم</button></div>
+<div class="panel"><button class="btn" onclick="exportData()">تحميل نسخة احتياطية</button><button class="btn red" onclick="clearData()">مسح جميع البيانات</button></div>
 </section>
-
 </main>
 </div>
-
 <footer>© HASSAN GAD ENGLISH ACADEMY</footer>
 
 <div class="modalback" id="studentModal">
 <div class="modal">
-<h3>إضافة طالب جديد</h3>
+<h3 id="studentModalTitle">إضافة طالب جديد</h3>
 <div class="formgrid">
 <div class="field"><label>اسم الطالب</label><input id="stName"></div>
-<div class="field">
-<label>المرحلة</label>
-<select id="stStage">
-<option>أولى ابتدائي</option>
-<option>ثانية ابتدائي</option>
-<option>ثالثة ابتدائي</option>
-<option>رابعة ابتدائي</option>
-<option>خامسة ابتدائي</option>
-<option>سادسة ابتدائي</option>
-<option>أولى إعدادي</option>
-<option>ثانية إعدادي</option>
-<option>ثالثة إعدادي</option>
-<option>أولى ثانوي</option>
-<option>ثانية ثانوي</option>
-<option>ثالثة ثانوي</option>
-</select>
-</div>
-<div class="field">
-<label>نوع الدراسة</label>
-<select id="stType"><option>أوفلاين</option><option>أونلاين</option></select>
-</div>
-<div class="field">
-<label>المجموعة</label>
-<select id="stGroup">
-<option>قرية العاشر</option>
-<option>قرية الرضوان</option>
-<option>قريه الكاب</option>
-<option>أونلاين</option>
-</select>
-</div>
+<div class="field"><label>المرحلة</label><select id="stStage">
+<option>أولى ابتدائي</option><option>ثانية ابتدائي</option><option>ثالثة ابتدائي</option><option>رابعة ابتدائي</option><option>خامسة ابتدائي</option><option>سادسة ابتدائي</option>
+<option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+<option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+</select></div>
+<div class="field"><label>نوع الدراسة</label><select id="stType"><option>أوفلاين</option><option>أونلاين</option></select></div>
+<div class="field"><label>المجموعة</label><select id="stGroup"><option>قرية العاشر</option><option>قرية الرضوان</option><option>قريه الكاب</option><option>أونلاين</option></select></div>
 <div class="field"><label>رقم واتساب الأب</label><input id="stParent" placeholder="2010XXXXXXXX"></div>
 <div class="field"><label>ملاحظات</label><input id="stNotes"></div>
 </div>
@@ -414,17 +234,14 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 <script>
 const $=id=>document.getElementById(id);
 const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
-
 let students=get('hg_students',[]);
 let attendance=get('hg_attendance',{});
 let grades=get('hg_grades',[]);
 let exams=get('hg_exams',[]);
 let payments=get('hg_payments',{});
 let settings=get('hg_settings',{phone:'201067820554'});
-
 const today=()=>new Date().toISOString().slice(0,10);
 const month=()=>today().slice(0,7);
-
 $('attDate').value=today();
 $('payMonth').value=month();
 
@@ -435,254 +252,147 @@ localStorage.setItem('hg_grades',JSON.stringify(grades));
 localStorage.setItem('hg_exams',JSON.stringify(exams));
 localStorage.setItem('hg_payments',JSON.stringify(payments));
 }
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-function esc(v){
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ===== خريطة المجموعات =====
+const GROUPS = {
+  'ابتدائي': ['أولى ابتدائي','ثانية ابتدائي','ثالثة ابتدائي','رابعة ابتدائي','خامسة ابتدائي','سادسة ابتدائي'],
+  'اعدادي': ['أولى إعدادي','ثانية إعدادي','ثالثة إعدادي'],
+  'ثانوي': ['أولى ثانوي','ثانية ثانوي','ثالثة ثانوي']
+};
+function stageToGroup(stage){
+  if(stage.includes('ابتدائي')) return 'ابتدائي';
+  if(stage.includes('إعدادي')||stage.includes('اعدادي')) return 'اعدادي';
+  if(stage.includes('ثانوي')) return 'ثانوي';
+  return 'الكل';
 }
+let curGroup='الكل', curGrade='الكل';
+let groupsViewStage='', groupsViewGrade='';
 
 function showPage(id,button){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
 $(id).classList.add('active');
 if(button)button.classList.add('active');
+if(id==='groups') renderGroupsHome();
 refresh();
 }
+function refresh(){renderStudents();renderAttendance();renderGrades();renderExams();renderPayments();renderDashboard();fillSelect();}
 
-function refresh(){
-renderStudents();
-renderAttendance();
-renderGrades();
-renderExams();
-renderPayments();
-renderDashboard();
-fillSelect();
+// ===== صفحة المجموعات =====
+function renderGroupsHome(){
+  $('groupsHome').style.display='block';
+  $('groupsGrades').style.display='none';
+  $('groupsStudents').style.display='none';
+  $('groupsHome').innerHTML = Object.keys(GROUPS).map(g=>{
+    let count = students.filter(s=>stageToGroup(s.stage)===g).length;
+    return `<div class="group-card" onclick="openGroupStage('${g}')"><h3>${g==='ابتدائي'?'📘 ابتدائي':g==='اعدادي'?'📗 اعدادي':'📕 ثانوي'}</h3><p>${count} طالب في المرحلة دي - دوس عشان تشوف الصفوف</p></div>`;
+  }).join('');
+}
+function openGroupStage(stage){
+  groupsViewStage=stage; groupsViewGrade='';
+  $('groupsHome').style.display='none';
+  $('groupsGrades').style.display='block';
+  $('groupsStudents').style.display='none';
+  $('groupsGrades').innerHTML = `<button class="btn" onclick="renderGroupsHome()">⬅ رجوع للمجموعات</button><h3>مجموعة ${stage}</h3>` +
+  GROUPS[stage].map(gr=>{
+    let c = students.filter(s=>s.stage===gr).length;
+    return `<div class="group-card" onclick="openGroupGrade('${gr}')"><h3>${gr}</h3><p>${c} طالب - دوس عشان تشوف الطلاب</p></div>`;
+  }).join('');
+}
+function openGroupGrade(grade){
+  groupsViewGrade=grade;
+  $('groupsHome').style.display='none';
+  $('groupsGrades').style.display='none';
+  $('groupsStudents').style.display='block';
+  let list = students.filter(s=>s.stage===grade);
+  $('groupsStudents').innerHTML = `
+  <button class="btn" onclick="openGroupStage('${groupsViewStage}')">⬅ رجوع للصفوف</button>
+  <h3>طلاب ${grade} (${list.length})</h3>
+  <button class="btn gold" onclick="openStudentForGrade('${grade}')">+ إضافة طالب في ${grade}</button>
+  <div class="panel">${list.length? list.map(s=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee">
+      <div><b>${esc(s.name)}</b><br><small>${esc(s.group)} - ${esc(s.parent)}</small></div>
+      <div><button class="btn green" onclick="parentWhatsApp('${s.id}')">واتساب</button><button class="btn red" onclick="deleteStudent('${s.id}')">حذف</button></div>
+    </div>`).join('') : '<p>لسه مفيش طلاب في المجموعة دي، ضيف أول طالب</p>'}
+  </div>`;
+}
+function openStudentForGrade(grade){
+  $('stStage').value = grade;
+  $('studentModalTitle').innerText = 'إضافة طالب في ' + grade;
+  openStudent();
 }
 
-function openStudent(){
-$('studentModal').classList.add('show');
+// ===== فلتر صفحة الطلاب =====
+function setFilter(stage,grade){
+  curGroup=stage; curGrade=grade;
+  let box=$('filterGrades');
+  if(stage==='الكل'){ box.innerHTML=''; }
+  else{
+    box.innerHTML = `<button class="chip ${grade==='الكل'?'active':''}" onclick="setFilter('${stage}','الكل')">كل ${stage}</button>` + GROUPS[stage].map(g=>`<button class="chip ${grade===g?'active':''}" onclick="setFilter('${stage}','${g}')">${g}</button>`).join('');
+  }
+  renderStudents();
 }
 
-function closeStudent(){
-$('studentModal').classList.remove('show');
-}
-
+function openStudent(){ $('studentModal').classList.add('show'); }
+function closeStudent(){ $('studentModal').classList.remove('show'); }
 function saveStudent(){
 let name=$('stName').value.trim();
 let parent=$('stParent').value.replace(/\D/g,'');
-if(!name||!parent){
-alert('اكتب اسم الطالب ورقم ولي الأمر');
-return;
-}
-students.push({
-id:Date.now().toString(),
-name,
-stage:$('stStage').value,
-type:$('stType').value,
-group:$('stGroup').value,
-parent,
-notes:$('stNotes').value
-});
-save();
-closeStudent();
+if(!name||!parent){alert('اكتب اسم الطالب ورقم ولي الأمر');return;}
+students.push({id:Date.now().toString(),name,stage:$('stStage').value,type:$('stType').value,group:$('stGroup').value,parent,notes:$('stNotes').value});
+save(); closeStudent();
 ['stName','stParent','stNotes'].forEach(id=>$(id).value='');
 refresh();
+// لو كنا جوه مجموعة، نرجع لنفس المجموعة بعد الإضافة
+if(document.getElementById('groups').classList.contains('active') && groupsViewGrade){
+  openGroupGrade(groupsViewGrade);
 }
-
+}
 function renderStudents(){
 let q=$('search')?.value?.toLowerCase()||'';
-let arr=students.filter(s=>s.name.toLowerCase().includes(q));
-$('studentsBody').innerHTML=arr.map(s=>`
-<tr>
-<td>${esc(s.name)}</td>
-<td>${esc(s.stage)}</td>
-<td>${esc(s.group)}</td>
-<td>${esc(s.parent)}</td>
-<td>
-<button class="btn green" onclick="parentWhatsApp('${s.id}')">واتساب الأب</button>
-<button class="btn red" onclick="deleteStudent('${s.id}')">حذف</button>
-</td>
-</tr>`).join('')||'<tr><td colspan="5">لا يوجد طلاب</td></tr>';
+let arr=students.filter(s=>{
+  let okQ=s.name.toLowerCase().includes(q);
+  let okG=curGroup==='الكل'||stageToGroup(s.stage)===curGroup;
+  let okGr=curGrade==='الكل'||s.stage===curGrade;
+  return okQ&&okG&&okGr;
+});
+$('studentsBody').innerHTML=arr.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.stage)}</td><td>${esc(s.group)}</td><td>${esc(s.parent)}</td><td><button class="btn green" onclick="parentWhatsApp('${s.id}')">واتساب الأب</button><button class="btn red" onclick="deleteStudent('${s.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">لا يوجد طلاب</td></tr>';
 }
-
 function deleteStudent(id){
-if(confirm('هل تريد حذف الطالب؟')){
-students=students.filter(s=>s.id!==id);
-save();
-refresh();
+if(confirm('هل تريد حذف الطالب؟')){students=students.filter(s=>s.id!==id);save();refresh(); if(groupsViewGrade) openGroupGrade(groupsViewGrade);}
 }
-}
-
 function renderAttendance(){
 let date=$('attDate').value||today();
 $('attendanceBody').innerHTML=students.map(s=>{
 let status=attendance[date+'_'+s.id]||'لم يسجل';
-return `<tr>
-<td>${esc(s.name)}</td>
-<td>${esc(s.group)}</td>
-<td>${status}</td>
-<td>
-<button class="btn green" onclick="setAttendance('${s.id}','حاضر')">حاضر</button>
-<button class="btn red" onclick="setAttendance('${s.id}','غائب')">غائب</button>
-</td>
-</tr>`;
+return `<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${status}</td><td><button class="btn green" onclick="setAttendance('${s.id}','حاضر')">حاضر</button><button class="btn red" onclick="setAttendance('${s.id}','غائب')">غائب</button></td></tr>`;
 }).join('')||'<tr><td colspan="4">لا يوجد طلاب</td></tr>';
 }
-
-function setAttendance(id,status){
-attendance[($('attDate').value||today())+'_'+id]=status;
-save();
-refresh();
-}
-
-function fillSelect(){
-let opts=students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
-$('gradeStudent').innerHTML=opts;
-$('examStudent').innerHTML=opts;
-}
-
-function saveGrade(){
-let id=$('gradeStudent').value;
-let score=Number($('gradeScore').value);
-let max=Number($('gradeMax').value);
-if(!id||$('gradeScore').value===''||max<=0||score<0||score>max){
-alert('راجع بيانات الدرجة');
-return;
-}
-grades.unshift({id,score,max,date:today(),uid:Date.now().toString()});
-save();
-$('gradeScore').value='';
-refresh();
-}
-
-function renderGrades(){
-$('gradesBody').innerHTML=grades.map(g=>{
-let s=students.find(x=>x.id===g.id);
-return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${g.score}/${g.max}</td><td>${Math.round(g.score/g.max*100)}%</td><td>${g.date}</td><td><button class="btn red" onclick="deleteGrade('${g.uid}')">حذف</button></td></tr>`;
-}).join('')||'<tr><td colspan="5">لا توجد درجات</td></tr>';
-}
-
-function deleteGrade(uid){
-if(confirm('حذف درجة الشيت دي؟')){ grades=grades.filter(g=>g.uid!==uid); save(); refresh(); }
-}
-
-// --- درجات الامتحانات ---
-function saveExam(){
-let id=$('examStudent').value;
-let name=$('examName').value.trim()||'امتحان';
-let score=Number($('examScore').value);
-let max=Number($('examMax').value);
-if(!id||$('examScore').value===''||max<=0||score<0||score>max){
-alert('راجع بيانات درجة الامتحان');
-return;
-}
-exams.unshift({id,name,score,max,date:today(),uid:Date.now().toString()});
-save();
-$('examScore').value='';
-$('examName').value='';
-refresh();
-alert('تم حفظ درجة الامتحان ✅');
-}
-
-function renderExams(){
-$('examsBody').innerHTML=exams.map(e=>{
-let s=students.find(x=>x.id===e.id);
-return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${esc(e.name)}</td><td>${e.score}/${e.max}</td><td>${Math.round(e.score/e.max*100)}%</td><td>${e.date}</td><td><button class="btn red" onclick="deleteExam('${e.uid}')">حذف</button></td></tr>`;
-}).join('')||'<tr><td colspan="6">لا توجد درجات امتحانات</td></tr>';
-}
-
-function deleteExam(uid){
-if(confirm('حذف درجة الامتحان دي؟')){ exams=exams.filter(e=>e.uid!==uid); save(); refresh(); }
-}
-
-function renderPayments(){
-let m=$('payMonth').value||month();
-$('paymentsBody').innerHTML=students.map(s=>{
-let paid=!!payments[m+'_'+s.id];
-return `<tr>
-<td>${esc(s.name)}</td>
-<td>${esc(s.group)}</td>
-<td>${paid?'مدفوع':'لم يدفع'}</td>
-<td><button class="btn ${paid?'red':'green'}" onclick="togglePayment('${s.id}')">${paid?'إلغاء الدفع':'تسجيل الدفع'}</button></td>
-</tr>`;
-}).join('')||'<tr><td colspan="4">لا يوجد طلاب</td></tr>';
-}
-
-function togglePayment(id){
-let key=($('payMonth').value||month())+'_'+id;
-payments[key]=!payments[key];
-save();
-refresh();
-}
-
-function renderDashboard(){
-let d=today();
-$('total').textContent=students.length;
-$('present').textContent=students.filter(s=>attendance[d+'_'+s.id]==='حاضر').length;
-$('absent').textContent=students.filter(s=>attendance[d+'_'+s.id]==='غائب').length;
-$('paid').textContent=students.filter(s=>payments[month()+'_'+s.id]).length;
-}
-
-function whatsapp(phone,msg){
-window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
-}
-
-function parentWhatsApp(id){
-let s=students.find(x=>x.id===id);
-if(!s)return;
-let absences=Object.entries(attendance).filter(([k,v])=>k.endsWith('_'+id)&&v==='غائب');
-let last=grades.find(g=>g.id===id);
-let lastExam=exams.find(e=>e.id===id);
-let paid=!!payments[month()+'_'+id];
-let msg=`السلام عليكم ولي أمر الطالب ${s.name}
-تقرير المتابعة من مستر حسن جاد:
-المرحلة: ${s.stage}
-المجموعة: ${s.group}
-عدد مرات الغياب: ${absences.length}
-آخر درجة شيت: ${last?last.score+' من '+last.max:'لا توجد درجة مسجلة'}
-آخر درجة امتحان: ${lastExam?lastExam.name+' - '+lastExam.score+' من '+lastExam.max:'لا توجد درجة امتحان'}
-اشتراك الشهر: ${paid?'مدفوع':'غير مدفوع'}
-شكراً لحضراتكم.`;
-whatsapp(s.parent,msg);
-}
-
-function contact(course){
-whatsapp(settings.phone,'السلام عليكم يا مستر حسن، أريد الاستفسار عن '+course);
-}
-
-function saveSettings(){
-let p=$('teacherPhone').value.replace(/\D/g,'');
-if(p.length<10){alert('اكتب رقم صحيح');return;}
-settings.phone=p;
-localStorage.setItem('hg_settings',JSON.stringify(settings));
-updateWhatsapp();
-alert('تم حفظ الرقم');
-}
-
-function updateWhatsapp(){
-$('topWhatsapp').href='https://wa.me/'+settings.phone;
-}
-
-function exportData(){
-let data={students,attendance,grades,exams,payments,settings};
-let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='hassan-gad-backup.json';
-a.click();
-}
-
-function clearData(){
-if(confirm('هل تريد حذف جميع البيانات؟')){
-students=[];attendance={};grades=[];exams=[];payments={};
-save();refresh();
-}
-}
-
+function setAttendance(id,status){attendance[($('attDate').value||today())+'_'+id]=status;save();refresh();}
+function fillSelect(){let opts=students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('gradeStudent').innerHTML=opts;$('examStudent').innerHTML=opts;}
+function saveGrade(){let id=$('gradeStudent').value;let score=Number($('gradeScore').value);let max=Number($('gradeMax').value);if(!id||$('gradeScore').value===''||max<=0||score<0||score>max){alert('راجع بيانات الدرجة');return;}grades.unshift({id,score,max,date:today(),uid:Date.now().toString()});save();$('gradeScore').value='';refresh();}
+function renderGrades(){$('gradesBody').innerHTML=grades.map(g=>{let s=students.find(x=>x.id===g.id);return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${g.score}/${g.max}</td><td>${Math.round(g.score/g.max*100)}%</td><td>${g.date}</td><td><button class="btn red" onclick="deleteGrade('${g.uid}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="5">لا توجد درجات</td></tr>';}
+function deleteGrade(uid){if(confirm('حذف درجة الشيت دي؟')){grades=grades.filter(g=>g.uid!==uid);save();refresh();}}
+function saveExam(){let id=$('examStudent').value;let name=$('examName').value.trim()||'امتحان';let score=Number($('examScore').value);let max=Number($('examMax').value);if(!id||$('examScore').value===''||max<=0||score<0||score>max){alert('راجع بيانات درجة الامتحان');return;}exams.unshift({id,name,score,max,date:today(),uid:Date.now().toString()});save();$('examScore').value='';$('examName').value='';refresh();alert('تم حفظ درجة الامتحان ✅');}
+function renderExams(){$('examsBody').innerHTML=exams.map(e=>{let s=students.find(x=>x.id===e.id);return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${esc(e.name)}</td><td>${e.score}/${e.max}</td><td>${Math.round(e.score/e.max*100)}%</td><td>${e.date}</td><td><button class="btn red" onclick="deleteExam('${e.uid}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="6">لا توجد درجات امتحانات</td></tr>';}
+function deleteExam(uid){if(confirm('حذف درجة الامتحان دي؟')){exams=exams.filter(e=>e.uid!==uid);save();refresh();}}
+function renderPayments(){let m=$('payMonth').value||month();$('paymentsBody').innerHTML=students.map(s=>{let paid=!!payments[m+'_'+s.id];return `<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${paid?'مدفوع':'لم يدفع'}</td><td><button class="btn ${paid?'red':'green'}" onclick="togglePayment('${s.id}')">${paid?'إلغاء الدفع':'تسجيل الدفع'}</button></td></tr>`;}).join('')||'<tr><td colspan="4">لا يوجد طلاب</td></tr>';}
+function togglePayment(id){let key=($('payMonth').value||month())+'_'+id;payments[key]=!payments[key];save();refresh();}
+function renderDashboard(){let d=today();$('total').textContent=students.length;$('present').textContent=students.filter(s=>attendance[d+'_'+s.id]==='حاضر').length;$('absent').textContent=students.filter(s=>attendance[d+'_'+s.id]==='غائب').length;$('paid').textContent=students.filter(s=>payments[month()+'_'+s.id]).length;}
+function whatsapp(phone,msg){window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
+function parentWhatsApp(id){let s=students.find(x=>x.id===id);if(!s)return;let absences=Object.entries(attendance).filter(([k,v])=>k.endsWith('_'+id)&&v==='غائب');let last=grades.find(g=>g.id===id);let lastExam=exams.find(e=>e.id===id);let paid=!!payments[month()+'_'+id];let msg=`السلام عليكم ولي أمر الطالب ${s.name}\nتقرير المتابعة من مستر حسن جاد:\nالمرحلة: ${s.stage}\nالمجموعة: ${s.group}\nعدد مرات الغياب: ${absences.length}\nآخر درجة شيت: ${last?last.score+' من '+last.max:'لا توجد درجة مسجلة'}\nآخر درجة امتحان: ${lastExam?lastExam.name+' - '+lastExam.score+' من '+lastExam.max:'لا توجد درجة امتحان'}\nاشتراك الشهر: ${paid?'مدفوع':'غير مدفوع'}\nشكراً لحضراتكم.`;whatsapp(s.parent,msg);}
+function contact(course){whatsapp(settings.phone,'السلام عليكم يا مستر حسن، أريد الاستفسار عن '+course);}
+function saveSettings(){let p=$('teacherPhone').value.replace(/\D/g,'');if(p.length<10){alert('اكتب رقم صحيح');return;}settings.phone=p;localStorage.setItem('hg_settings',JSON.stringify(settings));updateWhatsapp();alert('تم حفظ الرقم');}
+function updateWhatsapp(){$('topWhatsapp').href='https://wa.me/'+settings.phone;}
+function exportData(){let data={students,attendance,grades,exams,payments,settings};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hassan-gad-backup.json';a.click();}
+function clearData(){if(confirm('هل تريد حذف جميع البيانات؟')){students=[];attendance={};grades=[];exams=[];payments={};save();refresh();}}
 $('attDate').addEventListener('change',renderAttendance);
 $('payMonth').addEventListener('change',renderPayments);
 $('teacherPhone').value=settings.phone;
 updateWhatsapp();
 refresh();
+renderGroupsHome();
 </script>
 </body>
 </html>
