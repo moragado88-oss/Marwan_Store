@@ -40,8 +40,6 @@ label{font-size:12px;color:#71809b}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{padding:12px;text-align:right;border-bottom:1px solid #eee;font-size:13px}
 th{color:#71809b}
-.yes{background:#e8f7f0;color:var(--green)}
-.no{background:#fff0f1;color:var(--red)}
 .coursegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .course{background:white;border-radius:14px;padding:20px}
 .course h3{color:#172747}
@@ -50,7 +48,6 @@ th{color:#71809b}
 .modalback.show{display:grid;place-items:center}
 .modal{background:white;padding:22px;border-radius:15px;width:min(700px,100%)}
 footer{text-align:center;padding:20px;color:#71809b}
-/* المجموعات */
 .group-card{background:white;border-radius:14px;padding:22px;margin-bottom:12px;cursor:pointer;border:2px solid transparent}
 .group-card:hover{border-color:var(--gold)}
 .group-card h3{margin:0 0 8px}
@@ -116,7 +113,6 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 </div>
 </section>
 
-<!-- ===== صفحة المجموعات الجديدة ===== -->
 <section class="page" id="groups">
 <h2>📂 المجموعات</h2>
 <div id="groupsHome"></div>
@@ -163,7 +159,13 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 </div>
 <button class="btn gold" onclick="saveGrade()">حفظ الدرجة</button>
 </div>
-<div class="panel tablewrap"><table><thead><tr><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody id="gradesBody"></tbody></table></div>
+<div class="panel tablewrap">
+<input id="gradeSearch" placeholder="🔍 ابحث باسم الطالب في درجات الشيت..." oninput="renderGrades()">
+<table>
+<thead><tr><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead>
+<tbody id="gradesBody"></tbody>
+</table>
+</div>
 </section>
 
 <section class="page" id="exams">
@@ -177,7 +179,13 @@ aside{display:grid;grid-template-columns:repeat(2,1fr)}
 </div>
 <button class="btn gold" onclick="saveExam()">حفظ درجة الامتحان</button>
 </div>
-<div class="panel tablewrap"><table><thead><tr><th>الطالب</th><th>اسم الامتحان</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody id="examsBody"></tbody></table></div>
+<div class="panel tablewrap">
+<input id="examSearch" placeholder="🔍 ابحث باسم الطالب أو اسم الامتحان..." oninput="renderExams()">
+<table>
+<thead><tr><th>الطالب</th><th>اسم الامتحان</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>حذف</th></tr></thead>
+<tbody id="examsBody"></tbody>
+</table>
+</div>
 </section>
 
 <section class="page" id="payments">
@@ -244,7 +252,6 @@ const today=()=>new Date().toISOString().slice(0,10);
 const month=()=>today().slice(0,7);
 $('attDate').value=today();
 $('payMonth').value=month();
-
 function save(){
 localStorage.setItem('hg_students',JSON.stringify(students));
 localStorage.setItem('hg_attendance',JSON.stringify(attendance));
@@ -253,8 +260,6 @@ localStorage.setItem('hg_exams',JSON.stringify(exams));
 localStorage.setItem('hg_payments',JSON.stringify(payments));
 }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
-// ===== خريطة المجموعات =====
 const GROUPS = {
   'ابتدائي': ['أولى ابتدائي','ثانية ابتدائي','ثالثة ابتدائي','رابعة ابتدائي','خامسة ابتدائي','سادسة ابتدائي'],
   'اعدادي': ['أولى إعدادي','ثانية إعدادي','ثالثة إعدادي'],
@@ -268,7 +273,6 @@ function stageToGroup(stage){
 }
 let curGroup='الكل', curGrade='الكل';
 let groupsViewStage='', groupsViewGrade='';
-
 function showPage(id,button){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
@@ -278,8 +282,6 @@ if(id==='groups') renderGroupsHome();
 refresh();
 }
 function refresh(){renderStudents();renderAttendance();renderGrades();renderExams();renderPayments();renderDashboard();fillSelect();}
-
-// ===== صفحة المجموعات =====
 function renderGroupsHome(){
   $('groupsHome').style.display='block';
   $('groupsGrades').style.display='none';
@@ -322,8 +324,6 @@ function openStudentForGrade(grade){
   $('studentModalTitle').innerText = 'إضافة طالب في ' + grade;
   openStudent();
 }
-
-// ===== فلتر صفحة الطلاب =====
 function setFilter(stage,grade){
   curGroup=stage; curGrade=grade;
   let box=$('filterGrades');
@@ -333,7 +333,6 @@ function setFilter(stage,grade){
   }
   renderStudents();
 }
-
 function openStudent(){ $('studentModal').classList.add('show'); }
 function closeStudent(){ $('studentModal').classList.remove('show'); }
 function saveStudent(){
@@ -344,7 +343,6 @@ students.push({id:Date.now().toString(),name,stage:$('stStage').value,type:$('st
 save(); closeStudent();
 ['stName','stParent','stNotes'].forEach(id=>$(id).value='');
 refresh();
-// لو كنا جوه مجموعة، نرجع لنفس المجموعة بعد الإضافة
 if(document.getElementById('groups').classList.contains('active') && groupsViewGrade){
   openGroupGrade(groupsViewGrade);
 }
@@ -372,10 +370,27 @@ return `<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${status}</td><td
 function setAttendance(id,status){attendance[($('attDate').value||today())+'_'+id]=status;save();refresh();}
 function fillSelect(){let opts=students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('gradeStudent').innerHTML=opts;$('examStudent').innerHTML=opts;}
 function saveGrade(){let id=$('gradeStudent').value;let score=Number($('gradeScore').value);let max=Number($('gradeMax').value);if(!id||$('gradeScore').value===''||max<=0||score<0||score>max){alert('راجع بيانات الدرجة');return;}grades.unshift({id,score,max,date:today(),uid:Date.now().toString()});save();$('gradeScore').value='';refresh();}
-function renderGrades(){$('gradesBody').innerHTML=grades.map(g=>{let s=students.find(x=>x.id===g.id);return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${g.score}/${g.max}</td><td>${Math.round(g.score/g.max*100)}%</td><td>${g.date}</td><td><button class="btn red" onclick="deleteGrade('${g.uid}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="5">لا توجد درجات</td></tr>';}
+function renderGrades(){
+let q=($('gradeSearch')?.value?.toLowerCase()||'').trim();
+let filtered=grades.filter(g=>{
+  let s=students.find(x=>x.id===g.id);
+  let name=(s?.name||'محذوف').toLowerCase();
+  return name.includes(q);
+});
+$('gradesBody').innerHTML=filtered.map(g=>{let s=students.find(x=>x.id===g.id);return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${g.score}/${g.max}</td><td>${Math.round(g.score/g.max*100)}%</td><td>${g.date}</td><td><button class="btn red" onclick="deleteGrade('${g.uid}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="5">لا توجد درجات مطابقة للبحث</td></tr>';
+}
 function deleteGrade(uid){if(confirm('حذف درجة الشيت دي؟')){grades=grades.filter(g=>g.uid!==uid);save();refresh();}}
 function saveExam(){let id=$('examStudent').value;let name=$('examName').value.trim()||'امتحان';let score=Number($('examScore').value);let max=Number($('examMax').value);if(!id||$('examScore').value===''||max<=0||score<0||score>max){alert('راجع بيانات درجة الامتحان');return;}exams.unshift({id,name,score,max,date:today(),uid:Date.now().toString()});save();$('examScore').value='';$('examName').value='';refresh();alert('تم حفظ درجة الامتحان ✅');}
-function renderExams(){$('examsBody').innerHTML=exams.map(e=>{let s=students.find(x=>x.id===e.id);return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${esc(e.name)}</td><td>${e.score}/${e.max}</td><td>${Math.round(e.score/e.max*100)}%</td><td>${e.date}</td><td><button class="btn red" onclick="deleteExam('${e.uid}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="6">لا توجد درجات امتحانات</td></tr>';}
+function renderExams(){
+let q=($('examSearch')?.value?.toLowerCase()||'').trim();
+let filtered=exams.filter(e=>{
+  let s=students.find(x=>x.id===e.id);
+  let name=(s?.name||'محذوف').toLowerCase();
+  let examName=(e.name||'').toLowerCase();
+  return name.includes(q)||examName.includes(q);
+});
+$('examsBody').innerHTML=filtered.map(e=>{let s=students.find(x=>x.id===e.id);return `<tr><td>${esc(s?.name||'محذوف')}</td><td>${esc(e.name)}</td><td>${e.score}/${e.max}</td><td>${Math.round(e.score/e.max*100)}%</td><td>${e.date}</td><td><button class="btn red" onclick="deleteExam('${e.uid}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="6">لا توجد درجات مطابقة للبحث</td></tr>';
+}
 function deleteExam(uid){if(confirm('حذف درجة الامتحان دي؟')){exams=exams.filter(e=>e.uid!==uid);save();refresh();}}
 function renderPayments(){let m=$('payMonth').value||month();$('paymentsBody').innerHTML=students.map(s=>{let paid=!!payments[m+'_'+s.id];return `<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${paid?'مدفوع':'لم يدفع'}</td><td><button class="btn ${paid?'red':'green'}" onclick="togglePayment('${s.id}')">${paid?'إلغاء الدفع':'تسجيل الدفع'}</button></td></tr>`;}).join('')||'<tr><td colspan="4">لا يوجد طلاب</td></tr>';}
 function togglePayment(id){let key=($('payMonth').value||month())+'_'+id;payments[key]=!payments[key];save();refresh();}
